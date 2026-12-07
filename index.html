@@ -280,11 +280,19 @@
                 <a href="/faq.html" class="hover:text-luxury-gold transition-colors">שאלות ותשובות</a>
                 <a href="#contact" class="hover:text-luxury-gold transition-colors">צור קשר</a>
             </div>
-            <div class="flex gap-4">
+            <div class="flex gap-4 items-center">
+                <button id="menuBtn" type="button" class="md:hidden text-luxury-power text-xl" aria-label="תפריט" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
                 <a href="tel:0526561767" class="text-luxury-power hover:text-luxury-gold transition-colors text-xl" aria-label="התקשר עכשיו">
                     <i class="fa-solid fa-phone"></i>
                 </a>
             </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden bg-white/95 border-t border-luxury-gold/20 px-6 py-4 text-base font-medium text-luxury-power">
+            <a href="#services" class="block py-3 border-b border-gray-100">שירותים</a>
+            <a href="#about" class="block py-3 border-b border-gray-100">אודות</a>
+            <a href="#articles" class="block py-3 border-b border-gray-100">מאמרים</a>
+            <a href="/faq.html" class="block py-3 border-b border-gray-100">שאלות ותשובות</a>
+            <a href="#contact" class="block py-3">צור קשר</a>
         </div>
     </header>
 
@@ -628,6 +636,9 @@
 
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
+        const mb=document.getElementById('menuBtn'),mm=document.getElementById('mobileMenu');
+        mb.addEventListener('click',()=>{const o=mm.classList.toggle('hidden')===false;mb.setAttribute('aria-expanded',o)});
+        mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.classList.add('hidden');mb.setAttribute('aria-expanded',false)}));
     </script>
 </body>
 </html>
